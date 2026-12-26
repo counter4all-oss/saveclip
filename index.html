@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaveClip — Download Instagram Photos, Videos, Reels & Stories</title>
+<meta name="description" content="SaveClip is a free online tool to download Instagram photos, videos, reels and stories in high quality. Paste a link and save Instagram media to your device fast.">
+<meta name="keywords" content="download instagram photos, download instagram video, download instagram stories, instagram reels downloader, save instagram media">
+<meta property="og:title" content="SaveClip — Download Instagram Photos, Videos & Stories">
+<meta property="og:description" content="Free online Instagram downloader. Save photos, videos, reels and stories in high quality.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  :root{
+    --bg:#f3f7f5;
+    --bg2:#eef4f1;
+    --card:#ffffff;
+    --line:#dbe7e1;
+    --text:#13261f;
+    --muted:#5c6f67;
+    --brand:#17c08a;
+    --brand2:#0a8f6a;
+    --grad:linear-gradient(135deg,#17c08a 0%,#0a8f6a 100%);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(23,192,138,.18),transparent 60%),
+               radial-gradient(900px 500px at 0% 10%,rgba(10,143,106,.12),transparent 55%),
+               var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.5px}
+  .logo .mark{
+    width:34px;height:34px;border-radius:10px;background:var(--grad);
+    display:grid;place-items:center;box-shadow:0 6px 20px rgba(23,192,138,.4)
+  }
+  .logo .mark svg{width:19px;height:19px}
+  .nav-links{display:flex;gap:26px;font-size:.95rem}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* HERO */
+  header{text-align:center;padding:50px 0 30px}
+  .badge{
+    display:inline-block;padding:7px 16px;border:1px solid var(--line);
+    border-radius:999px;font-size:.82rem;color:var(--brand2);margin-bottom:22px;
+    background:rgba(23,192,138,.08)
+  }
+  h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-1.5px;margin-bottom:16px}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{font-size:clamp(1rem,2.5vw,1.2rem);color:var(--muted);max-width:620px;margin:0 auto 34px}
+
+  /* DOWNLOADER */
+  .box{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;max-width:680px;margin:0 auto;box-shadow:0 20px 50px rgba(10,60,45,.12)
+  }
+  .inrow{display:flex;gap:10px}
+  @media(max-width:560px){.inrow{flex-direction:column}}
+  .inrow input{
+    flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
+    padding:16px 16px;color:var(--text);font-size:1rem;outline:none;transition:border .2s
+  }
+  .inrow input:focus{border-color:var(--brand)}
+  .inrow input::placeholder{color:#8a9a93}
+  .btn{
+    border:none;border-radius:12px;padding:16px 26px;font-size:1rem;font-weight:700;
+    color:#fff;background:var(--grad);cursor:pointer;white-space:nowrap;transition:transform .12s,opacity .2s
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .paste{
+    margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:.85rem;color:var(--muted)
+  }
+  .paste button{background:none;border:none;color:var(--brand2);cursor:pointer;font-weight:600;font-size:.85rem}
+
+  /* RESULT */
+  #result{margin-top:18px;display:none}
+  .res-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left}
+  .res-card h3{font-size:1rem;margin-bottom:8px}
+  .res-card p{color:var(--muted);font-size:.92rem}
+  .note{margin-top:12px;font-size:.82rem;color:#f0b86b;background:rgba(240,184,107,.08);
+    border:1px solid rgba(240,184,107,.25);border-radius:10px;padding:12px 14px}
+  .spinner{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);
+    border-radius:50%;animation:spin .7s linear infinite;margin:6px auto}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* FEATURES */
+  section{padding:56px 0}
+  .sec-title{text-align:center;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-1px;margin-bottom:12px}
+  .sec-sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .feat .ic{width:46px;height:46px;border-radius:12px;background:rgba(23,192,138,.14);
+    display:grid;place-items:center;margin-bottom:16px;font-size:1.4rem}
+  .feat h3{font-size:1.1rem;margin-bottom:8px}
+  .feat p{color:var(--muted);font-size:.95rem}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .step::before{counter-increment:s;content:counter(s);
+    position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:10px;
+    background:var(--grad);display:grid;place-items:center;font-weight:800;color:#fff}
+  .step h3{margin:10px 0 8px;font-size:1.05rem}
+  .step p{color:var(--muted);font-size:.93rem}
+
+  /* FAQ */
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:4px 20px;margin-bottom:12px}
+  .faq summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;
+    display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--brand2)}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{color:var(--muted);padding:0 0 16px;font-size:.95rem}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .logo{justify-content:center;margin-bottom:14px}
+  .disc{max-width:620px;margin:16px auto 0;font-size:.78rem;color:#6b7398}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      SaveClip
+    </div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <header>
+    <span class="badge">⚡ Free · No login · Unlimited</span>
+    <h1>Download Instagram <span class="g">Photos, Videos, Reels &amp; Stories</span></h1>
+    <p class="sub">Paste any Instagram link and save photos, videos, reels and stories to your phone or computer in high quality — fast and free.</p>
+
+    <div class="box">
+      <div class="inrow">
+        <input id="url" type="text" placeholder="Paste Instagram link here…" autocomplete="off">
+        <button class="btn" id="go">Download</button>
+      </div>
+      <div class="paste">
+        <span>Tip:</span>
+        <button id="pasteBtn">Paste from clipboard</button>
+      </div>
+      <div id="result"></div>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2 class="sec-title">Why use SaveClip</h2>
+    <p class="sec-sub">Everything you need to save Instagram media, in one simple tool.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">🖼️</div><h3>Photos in full quality</h3><p>Download single images or whole carousels in their original resolution.</p></div>
+      <div class="feat"><div class="ic">🎬</div><h3>Videos &amp; Reels</h3><p>Save reels and video posts as MP4 files, ready to watch offline.</p></div>
+      <div class="feat"><div class="ic">⏱️</div><h3>Stories</h3><p>Grab stories before they disappear after 24 hours.</p></div>
+      <div class="feat"><div class="ic">📱</div><h3>Works everywhere</h3><p>Android, iPhone, Mac, Windows — any browser, no app to install.</p></div>
+      <div class="feat"><div class="ic">🔒</div><h3>No account needed</h3><p>You never log in. We don't ask for your Instagram password.</p></div>
+      <div class="feat"><div class="ic">🚀</div><h3>Fast &amp; free</h3><p>Unlimited downloads with no hidden limits or sign-up walls.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="sec-title">How to download in 3 steps</h2>
+    <p class="sec-sub">Save any Instagram photo, video or story in seconds.</p>
+    <div class="steps">
+      <div class="step"><h3>Copy the link</h3><p>Open Instagram, tap the ⋯ menu on a post or story and choose “Copy link”.</p></div>
+      <div class="step"><h3>Paste it here</h3><p>Paste the link in the box above and press the Download button.</p></div>
+      <div class="step"><h3>Save the file</h3><p>Pick the quality you want and save the photo or video to your device.</p></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 class="sec-title">Frequently asked questions</h2>
+    <p class="sec-sub">Common questions about downloading Instagram content.</p>
+    <details><summary>Is SaveClip free to use?</summary><p>Yes. SaveClip is completely free with no limit on how many photos, videos or stories you can download.</p></details>
+    <details><summary>Do I need an Instagram account or password?</summary><p>No. You only paste a public link. SaveClip never asks for your login details.</p></details>
+    <details><summary>Can I download stories anonymously?</summary><p>You can save stories from public accounts by pasting the link. SaveClip does not notify the original poster.</p></details>
+    <details><summary>Does it work on iPhone and Android?</summary><p>Yes. SaveClip runs in any mobile or desktop browser — no app required.</p></details>
+    <details><summary>Can I download private posts?</summary><p>No. SaveClip only works with content from public accounts, out of respect for people's privacy.</p></details>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      SaveClip
+    </div>
+    <p>© 2026 SaveClip. All rights reserved.</p>
+    <p class="disc">SaveClip is an independent tool and is not affiliated with, endorsed by, or connected to Instagram or Meta Platforms, Inc. Instagram is a trademark of Meta. Please only download content you have the right to use and respect copyright and the rights of creators.</p>
+  </div>
+</footer>
+
+<script>
+  // Αν τρέχεις τον server, άσε το κενό ('') — η σελίδα θα μιλήσει μόνη της
+  // με τον server στην ίδια διεύθυνση. Αν ο server είναι αλλού, βάλε εδώ
+  // τη διεύθυνσή του, π.χ. 'https://o-server-mou.com'
+  const BACKEND_URL = '';
+
+  const input = document.getElementById('url');
+  const result = document.getElementById('result');
+  const go = document.getElementById('go');
+  const pasteBtn = document.getElementById('pasteBtn');
+
+  pasteBtn.addEventListener('click', async () => {
+    try {
+      const t = await navigator.clipboard.readText();
+      input.value = t;
+      input.focus();
+    } catch(e){
+      alert('Could not read the clipboard. Please paste the link manually.');
+    }
+  });
+
+  function isInstagramUrl(u){
+    return /^(https?:\/\/)?(www\.)?instagram\.com\/.+/i.test(u.trim());
+  }
+
+  go.addEventListener('click', handle);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') handle(); });
+
+  function handle(){
+    const u = input.value.trim();
+    result.style.display = 'block';
+
+    if(!u){
+      result.innerHTML = '<div class="res-card"><p>Please paste an Instagram link first.</p></div>';
+      return;
+    }
+    if(!isInstagramUrl(u)){
+      result.innerHTML = '<div class="res-card"><p>That doesn\'t look like an Instagram link. It should start with instagram.com/…</p></div>';
+      return;
+    }
+
+    result.innerHTML = '<div class="res-card"><div class="spinner"></div><p style="text-align:center">Fetching media…</p></div>';
+
+    fetch(BACKEND_URL + '/api/fetch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: u })
+    })
+    .then(r => r.json().then(d => ({ ok: r.ok, d })))
+    .then(({ ok, d }) => {
+      if(!ok || d.error){
+        result.innerHTML = '<div class="res-card"><p>' + (d.error || 'Something went wrong.') + '</p></div>';
+        return;
+      }
+      const items = d.items || [];
+      if(!items.length){
+        result.innerHTML = '<div class="res-card"><p>No media found for this link.</p></div>';
+        return;
+      }
+      let html = '<div class="res-card"><h3>Ready to download ✓</h3>';
+      items.forEach((it, i) => {
+        const label = (it.type === 'video' ? 'Download video' : 'Download photo') + (items.length > 1 ? ' ' + (i+1) : '');
+        html += '<a href="' + it.url.replace(/"/g,'&quot;') + '" target="_blank" rel="noopener" download ' +
+                'style="display:block;margin-top:10px;text-align:center;text-decoration:none;color:#fff;' +
+                'background:var(--grad);border-radius:12px;padding:12px;font-weight:700">' + label + '</a>';
+      });
+      html += '</div>';
+      result.innerHTML = html;
+    })
+    .catch(() => {
+      result.innerHTML = '<div class="res-card"><p>Δεν μπόρεσα να επικοινωνήσω με τον server. Σιγουρέψου ότι τρέχει.</p></div>';
+    });
+  }
+</script>
+</body>
+</html>
