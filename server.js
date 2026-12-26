@@ -9,12 +9,21 @@
 
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public')); // σερβίρει τη σελίδα index.html
+
+// Σερβίρει τη σελίδα SaveClip. Ψάχνει το index.html είτε στη ρίζα
+// είτε μέσα σε φάκελο public — όπου κι αν βρίσκεται.
+const fs = require('fs');
+app.get('/', (req, res) => {
+  const rootFile = path.join(__dirname, 'index.html');
+  const publicFile = path.join(__dirname, 'public', 'index.html');
+  res.sendFile(fs.existsSync(rootFile) ? rootFile : publicFile);
+});
 
 const PORT = process.env.PORT || 3000;
 
