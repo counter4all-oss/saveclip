@@ -64,7 +64,11 @@ app.post('/api/fetch', async (req, res) => {
     });
 
     if (!r.ok) {
-      return res.status(502).json({ error: 'Η υπηρεσία δεν απάντησε σωστά (ίσως τελείωσαν τα δωρεάν requests ή το post είναι private).' });
+      const body = await r.text().catch(() => '');
+      console.error('Upstream error', r.status, body.slice(0, 300));
+      return res.status(502).json({
+        error: 'Σφάλμα από το API (' + r.status + '): ' + body.slice(0, 200)
+      });
     }
 
     const data = await r.json();
